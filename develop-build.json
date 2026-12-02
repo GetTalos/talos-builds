@@ -1,6 +1,6 @@
 {
-  "build": 55,
-  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/build-55/talos-develop-55.apk",
-  "notes": "1.0.3+55",
-  "sizeMb": 38
+  "build": 59,
+  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/build-59/talos-develop-59.apk",
+  "notes": "1.0.6+59",
+  "sizeMb": 37
 }
