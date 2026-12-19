@@ -1,6 +1,6 @@
 {
-  "build": 51,
-  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/build-51/talos-staging-51.apk",
-  "notes": "1.0.2+51",
+  "build": 65,
+  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/build-65/talos-staging-65.apk",
+  "notes": "1.0.11+65",
   "sizeMb": 38
 }
