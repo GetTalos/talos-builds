@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تثبيت TALOS</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #14171c; --muted: #5d6573;
+    --line: #e3e6eb; --accent: #1f6feb; --accent-text: #ffffff;
+    --dev: #8250df; --stg: #bf8700; --prod: #1a7f37;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --card: #171b21; --text: #e8ebf0; --muted: #9aa3b2;
+      --line: #2a3039; --accent: #4493f8; --accent-text: #0f1216;
+      --dev: #a371f7; --stg: #d29922; --prod: #3fb950;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; border-inline-start: 5px solid var(--tone);
+  }
+  .card h2 { font-size: 18px; margin: 0; }
+  .card p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+  .meta { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .meta b { color: var(--text); }
+  a.btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 600;
+    background: var(--accent); color: var(--accent-text);
+    padding: 12px; border-radius: 10px;
+  }
+  a.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .warn { color: var(--stg); font-size: 13px; margin: 8px 0 0; }
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; margin-top: 20px;
+  }
+  summary { font-weight: 600; cursor: pointer; }
+  ol { padding-inline-start: 20px; margin: 10px 0 0; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>تثبيت TALOS</h1>
+  <p class="lead">اختر البيئة، ونزّل نسختها على جهازك.</p>
+
+  <section class="card" style="--tone: var(--dev)" data-manifest="develop-build.json">
+    <h2>التطوير</h2>
+    <p>لفريق التطوير والمختبرين. بيانات تجريبية.</p>
+    <div class="meta">آخر نسخة: <b data-field="version">…</b> <span data-field="size"></span></div>
+    <a class="btn" data-field="link" aria-disabled="true" href="#">تنزيل</a>
+  </section>
+
+  <section class="card" style="--tone: var(--stg)" data-manifest="staging-build.json">
+    <h2>الاختبار (Staging)</h2>
+    <p>لتجربة النسخة قبل الإنتاج. تطبيق منفصل باسم TALOS Staging.</p>
+    <div class="meta">آخر نسخة: <b data-field="version">…</b> <span data-field="size"></span></div>
+    <a class="btn" data-field="link" aria-disabled="true" href="#">تنزيل</a>
+  </section>
+
+  <section class="card" style="--tone: var(--prod)">
+    <h2>الإنتاج</h2>
+    <p>للعمل الفعلي في المستودعات. ينزل ويتحدّث من متجر قوقل بلاي.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.app.talos_flutter">فتح في قوقل بلاي</a>
+    <p class="warn">مخزون حقيقي ومستودعات حقيقية.</p>
+  </section>
+
+  <details>
+    <summary>طريقة التثبيت</summary>
+    <ol>
+      <li>اضغط <b>تنزيل</b>. إذا حذّرك كروم من الملف، اختر <b>تنزيل على أي حال</b>.</li>
+      <li>افتح الملف بعد ما ينزل.</li>
+      <li>إذا طلب الجهاز إذن، روح للإعدادات وفعّل <b>السماح بتثبيت التطبيقات</b> لكروم، وارجع.</li>
+      <li>اضغط <b>تثبيت</b>.</li>
+      <li>إذا طلعت رسالة "لم يتم تثبيت التطبيق"، احذف النسخة القديمة أول. انتبه: الحذف يمسح أي شغل ما انرسل، فأرسله قبل.</li>
+    </ol>
+    <p class="lead" style="margin-top:10px">بعد التثبيت، التطبيق نفسه يبلّغك بكل نسخة جديدة.</p>
+  </details>
+</main>
+<script>
+  const base = "https://raw.githubusercontent.com/GetTalos/talos-builds/main/";
+  document.querySelectorAll("[data-manifest]").forEach(async (card) => {
+    const field = (name) => card.querySelector(`[data-field="${name}"]`);
+    try {
+      const res = await fetch(base + card.dataset.manifest + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const m = await res.json();
+      field("version").textContent = m.notes || ("build " + m.build);
+      if (m.sizeMb) field("size").textContent = "· " + m.sizeMb + " ميجا";
+      if (m.apkUrl) {
+        const link = field("link");
+        link.href = m.apkUrl;
+        link.removeAttribute("aria-disabled");
+      }
+    } catch (e) {
+      field("version").textContent = "تعذّر التحميل، حدّث الصفحة";
+    }
+  });
+</script>
+</body>
+</html>
