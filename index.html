@@ -63,7 +63,12 @@
     background: var(--tone);
   }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .card h2 { font-size: 20px; font-weight: 600; margin: 0; }
+  .card h3 { font-size: 20px; font-weight: 600; margin: 0; }
+  .app { margin-bottom: 36px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; }
+  .app-head h2 { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .app-head code { font: 500 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .pending { color: var(--muted); }
   .tag {
     font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--tone);
@@ -85,6 +90,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .loading .fact dd { color: var(--muted); }
+  .fact.full { grid-column: 1 / -1; }
 
   .btn {
     display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -130,6 +136,7 @@
     .lead { font-size: 18px; }
     .envs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .card { padding: 24px; }
+    .app { margin-bottom: 44px; }
     .steps { padding: 28px; }
     .steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
     .steps li { margin-bottom: 0; padding-left: 0; padding-top: 38px; }
@@ -150,61 +157,11 @@
 <main>
   <header>
     <img class="logo" src="logo.svg" alt="TALOS">
-    <h1>Install the TALOS handheld app</h1>
-    <p class="lead">Choose an environment and download its latest build to your Android device.</p>
+    <h1>Install TALOS apps</h1>
+    <p class="lead">Choose an app and an environment, then download its latest build to your Android device.</p>
   </header>
 
-  <div class="envs">
-  <section class="card loading" style="--tone: var(--develop)" data-manifest="develop-build.json">
-    <div class="card-head">
-      <h2>Develop</h2>
-      <span class="tag">Testing</span>
-    </div>
-    <p class="desc">For the product team and testers. Connected to the develop backend with sample data.</p>
-    <dl class="facts">
-      <div class="fact"><dt>Version</dt><dd data-field="version">—</dd></div>
-      <div class="fact"><dt>Size</dt><dd data-field="size">—</dd></div>
-      <div class="fact wide"><dt>Released</dt><dd data-field="date">—</dd></div>
-    </dl>
-    <a class="btn" data-field="link" aria-disabled="true" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-      Download APK
-    </a>
-  </section>
-
-  <section class="card loading" style="--tone: var(--staging)" data-manifest="staging-build.json">
-    <div class="card-head">
-      <h2>Staging</h2>
-      <span class="tag">Pre-release</span>
-    </div>
-    <p class="desc">The next release, before it reaches production. Installs as a separate app, TALOS Staging.</p>
-    <dl class="facts">
-      <div class="fact"><dt>Version</dt><dd data-field="version">—</dd></div>
-      <div class="fact"><dt>Size</dt><dd data-field="size">—</dd></div>
-      <div class="fact wide"><dt>Released</dt><dd data-field="date">—</dd></div>
-    </dl>
-    <a class="btn" data-field="link" aria-disabled="true" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-      Download APK
-    </a>
-  </section>
-
-  <section class="card" style="--tone: var(--production)">
-    <div class="card-head">
-      <h2>Production</h2>
-      <span class="tag">Live</span>
-    </div>
-    <p class="desc">For daily warehouse operations. Installed and updated through Google Play.</p>
-    <p class="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg>
-      Live warehouses and real stock. Use it for real work only.
-    </p>
-    <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.app.talos_flutter">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.3a1.2 1.2 0 0 0-.6 1.06v17.28a1.2 1.2 0 0 0 .6 1.06l9.6-9.7-9.6-9.7Zm10.9 8.4 2.7-2.72L6.7 1.5a1.3 1.3 0 0 0-.5-.17l9.3 9.37Zm0 2.6-9.3 9.37c.17-.02.34-.08.5-.17l11.5-6.48-2.7-2.72Zm4.04-4.3-2.98 3 2.98 3 2.7-1.52a1.3 1.3 0 0 0 0-2.27l-2.7-1.52Z"/></svg>
-      Get it on Google Play
-    </a>
-  </section>
-  </div>
+  <div id="apps"></div>
 
   <section class="steps">
     <h3>How to install</h3>
@@ -219,45 +176,149 @@
 
   <footer>Once installed, the app tells you when a newer build is ready.</footer>
 </main>
+
+<template id="apk-card">
+  <section class="card loading">
+    <div class="card-head"><h3></h3><span class="tag"></span></div>
+    <p class="desc"></p>
+    <dl class="facts">
+      <div class="fact"><dt>Version</dt><dd data-field="version">—</dd></div>
+      <div class="fact"><dt>Size</dt><dd data-field="size">—</dd></div>
+      <div class="fact wide"><dt>Released</dt><dd data-field="date">—</dd></div>
+    </dl>
+    <a class="btn" data-field="link" aria-disabled="true" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Download APK
+    </a>
+  </section>
+</template>
+
+<template id="play-card">
+  <section class="card">
+    <div class="card-head"><h3></h3><span class="tag"></span></div>
+    <p class="desc"></p>
+    <p class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg>
+      <span data-field="note"></span>
+    </p>
+    <a class="btn secondary" data-field="link" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.3a1.2 1.2 0 0 0-.6 1.06v17.28a1.2 1.2 0 0 0 .6 1.06l9.6-9.7-9.6-9.7Zm10.9 8.4 2.7-2.72L6.7 1.5a1.3 1.3 0 0 0-.5-.17l9.3 9.37Zm0 2.6-9.3 9.37c.17-.02.34-.08.5-.17l11.5-6.48-2.7-2.72Zm4.04-4.3-2.98 3 2.98 3 2.7-1.52a1.3 1.3 0 0 0 0-2.27l-2.7-1.52Z"/></svg>
+      Get it on Google Play
+    </a>
+  </section>
+</template>
+
 <script>
+  const APPS = [
+    {
+      name: "Warehouse handheld",
+      id: "com.app.talos_flutter",
+      envs: [
+        { kind: "apk", env: "develop", title: "Develop", tag: "Testing", manifest: "develop-build.json",
+          desc: "For the product team and testers. Connected to the develop backend with sample data." },
+        { kind: "apk", env: "staging", title: "Staging", tag: "Pre-release", manifest: "staging-build.json",
+          desc: "The next release, before it reaches production. Installs as a separate app, TALOS Staging." },
+        { kind: "play", env: "production", title: "Production", tag: "Live",
+          desc: "For daily warehouse operations. Installed and updated through Google Play.",
+          note: "Live warehouses and real stock. Use it for real work only." },
+      ],
+    },
+    {
+      name: "Talos Driver",
+      id: "ai.trytalos.transportation",
+      envs: [
+        { kind: "apk", env: "develop", title: "Develop", tag: "Testing", manifest: "driver-develop-build.json",
+          desc: "For the product team and test drivers. Connected to the develop backend with sample routes." },
+        { kind: "apk", env: "staging", title: "Staging", tag: "Pre-release", manifest: "driver-staging-build.json",
+          desc: "The next release, before it reaches drivers. Replaces a develop build on the same phone." },
+        { kind: "play", env: "production", title: "Production", tag: "Live",
+          desc: "For drivers on live routes. Installed and updated through Google Play.",
+          note: "Real orders and real customers. Use it for live deliveries only." },
+      ],
+    },
+  ];
+
   const RAW = "https://raw.githubusercontent.com/GetTalos/talos-builds/main/";
   const API = "https://api.github.com/repos/GetTalos/talos-builds/releases/tags/";
+  const PLAY = "https://play.google.com/store/apps/details?id=";
   const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-  async function releasedOn(apkUrl) {
+  async function releaseOf(apkUrl) {
     const tag = (apkUrl.match(/\/download\/([^/]+)\//) || [])[1];
-    if (!tag) return null;
+    if (!tag) return {};
     try {
       const res = await fetch(API + tag);
-      if (!res.ok) return null;
+      if (!res.ok) return {};
       const release = await res.json();
-      return release.published_at ? dateFormat.format(new Date(release.published_at)) : null;
+      return {
+        date: release.published_at ? dateFormat.format(new Date(release.published_at)) : null,
+        version: ((release.name || "").match(/\d+\.\d+\.\d+\+\d+/) || [])[0] || null,
+      };
     } catch {
-      return null;
+      return {};
     }
   }
 
-  document.querySelectorAll("[data-manifest]").forEach(async (card) => {
+  async function fillApkCard(card, manifest) {
     const field = (name) => card.querySelector(`[data-field="${name}"]`);
     try {
-      const res = await fetch(RAW + card.dataset.manifest + "?t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch(RAW + manifest + "?t=" + Date.now(), { cache: "no-store" });
+      if (res.status === 404) {
+        card.querySelector(".facts").innerHTML =
+          '<div class="fact full"><dt>Status</dt><dd class="pending">Not released yet</dd></div>';
+        return;
+      }
       if (!res.ok) throw new Error(res.status);
       const build = await res.json();
       field("version").textContent = build.notes || `build ${build.build}`;
       field("size").textContent = build.sizeMb ? `${build.sizeMb} MB` : "—";
-      if (build.apkUrl) {
-        const link = field("link");
-        link.href = build.apkUrl;
-        link.removeAttribute("aria-disabled");
-        releasedOn(build.apkUrl).then((date) => { if (date) field("date").textContent = date; });
-      }
+      if (!build.apkUrl) return;
+      const link = field("link");
+      link.href = build.apkUrl;
+      link.removeAttribute("aria-disabled");
+      const release = await releaseOf(build.apkUrl);
+      if (release.date) field("date").textContent = release.date;
+      if (!build.notes && release.version) field("version").textContent = release.version;
     } catch {
       field("version").textContent = "Unavailable";
       field("version").classList.add("error");
     } finally {
       card.classList.remove("loading");
     }
-  });
+  }
+
+  function renderCard(app, env) {
+    const card = document.getElementById(`${env.kind}-card`).content.firstElementChild.cloneNode(true);
+    card.style.setProperty("--tone", `var(--${env.env})`);
+    card.querySelector("h3").textContent = env.title;
+    card.querySelector(".tag").textContent = env.tag;
+    card.querySelector(".desc").textContent = env.desc;
+    if (env.kind === "play") {
+      card.querySelector('[data-field="note"]').textContent = env.note;
+      card.querySelector('[data-field="link"]').href = PLAY + app.id;
+    } else {
+      fillApkCard(card, env.manifest);
+    }
+    return card;
+  }
+
+  const root = document.getElementById("apps");
+  for (const app of APPS) {
+    const section = document.createElement("section");
+    section.className = "app";
+    const head = document.createElement("div");
+    head.className = "app-head";
+    const title = document.createElement("h2");
+    title.textContent = app.name;
+    const id = document.createElement("code");
+    id.textContent = app.id;
+    head.append(title, id);
+    const envs = document.createElement("div");
+    envs.className = "envs";
+    for (const env of app.envs) envs.append(renderCard(app, env));
+    section.append(head, envs);
+    root.append(section);
+  }
 </script>
 </body>
 </html>
