@@ -1,6 +1,6 @@
 {
-  "build": 7,
-  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/driver-build-7/talos-driver-develop-7.apk",
-  "notes": "",
-  "sizeMb": 31
+  "build": 16,
+  "apkUrl": "https://github.com/GetTalos/talos-builds/releases/download/driver-build-16/talos-driver-develop-16.apk",
+  "notes": "1.0.0+16",
+  "sizeMb": 30
 }
